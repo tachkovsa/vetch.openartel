@@ -1,0 +1,9 @@
+{
+  "name": "veche",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/core",
+    "packages/bot"
+  ]
+}

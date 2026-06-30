@@ -1,0 +1,30 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes: [qdrant_data:/qdrant/storage]
+    ports: ["6333:6333"]
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    volumes: [pg_data:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    volumes: [redis_data:/data]
+  core:
+    build: ./packages/core
+    env_file: .env
+    depends_on: [qdrant, postgres, redis]
+    ports: ["8080:8080"]
+  bot:
+    build: ./packages/bot
+    env_file: .env
+    depends_on: [core]
+  webui:
+    image: ghcr.io/danny-avila/librechat:latest
+    env_file: .env
+    depends_on: [core]
+    ports: ["3080:3080"]
+volumes: { qdrant_data: {}, pg_data: {}, redis_data: {} }
